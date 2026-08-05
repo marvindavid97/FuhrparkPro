@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FuhrparkPro – Flottenmanagement einfach gemacht</title>
+<title>FuhrparkPro – Dein Fuhrpark, immer im Blick</title>
 <style>
   * { box-sizing: border-box; }
   body {
@@ -15,16 +15,87 @@
   header {
     background: linear-gradient(135deg, #0b3d91, #1565c0);
     color: #fff;
-    padding: 80px 20px;
+    padding: 80px 20px 60px;
     text-align: center;
   }
-  header img { width: 96px; height: 96px; border-radius: 20px; margin-bottom: 20px; }
+  header img { width: 96px; height: 96px; border-radius: 20px; margin-bottom: 20px; box-shadow: 0 8px 24px rgba(0,0,0,0.25); }
   header h1 { font-size: 2.6rem; margin: 0 0 12px; }
-  header p { font-size: 1.2rem; opacity: 0.9; max-width: 600px; margin: 0 auto; }
-  .container { max-width: 900px; margin: 0 auto; padding: 60px 20px; }
-  .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 30px; }
-  .feature { background: #f5f7fa; border-radius: 12px; padding: 24px; }
-  .feature h3 { margin-top: 0; color: #1565c0; }
+  header p { font-size: 1.2rem; opacity: 0.9; max-width: 640px; margin: 0 auto; }
+  header .platforms {
+    margin-top: 24px;
+    font-size: 0.9rem;
+    opacity: 0.95;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.12);
+    padding: 8px 18px;
+    border-radius: 999px;
+  }
+  .vehicle-types {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 28px;
+  }
+  .vehicle-types span {
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 999px;
+    padding: 6px 16px;
+    font-size: 0.85rem;
+  }
+  .container { max-width: 960px; margin: 0 auto; padding: 60px 20px; }
+  .container h2.section-title { text-align: center; font-size: 1.6rem; margin-bottom: 8px; color: #0b3d91; }
+  .container p.section-sub { text-align: center; color: #555; max-width: 560px; margin: 0 auto 40px; }
+  .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 30px; }
+  .feature {
+    background: #f5f7fa;
+    border-radius: 12px;
+    padding: 26px;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .feature-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: #1565c0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 14px;
+  }
+  .feature-icon svg { width: 22px; height: 22px; stroke: #fff; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .feature h3 { margin: 0 0 8px; color: #0b3d91; }
+  .feature p { margin-bottom: 0; font-size: 0.96rem; color: #333; }
+  .audience {
+    background: #eef3fb;
+    border-radius: 12px;
+    padding: 36px;
+    margin-top: 56px;
+    text-align: center;
+  }
+  .audience h3 { margin-top: 0; color: #0b3d91; }
+  .cta {
+    text-align: center;
+    margin-top: 56px;
+    padding: 40px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #0b3d91, #1565c0);
+    color: #fff;
+  }
+  .cta h3 { margin-top: 0; }
+  .cta a.button {
+    display: inline-block;
+    margin-top: 12px;
+    background: #fff;
+    color: #0b3d91;
+    padding: 12px 28px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+  }
   footer { text-align: center; padding: 30px; color: #666; font-size: 0.9rem; }
   a { color: #1565c0; }
 </style>
@@ -33,23 +104,74 @@
 <header>
   <img src="logo.jpg" alt="FuhrparkPro Logo">
   <h1>FuhrparkPro</h1>
-  <p>Die einfache App für effizientes Flotten- und Fuhrparkmanagement – Fahrzeuge, Wartung und Kosten immer im Blick.</p>
+  <p>Die App zur Verwaltung deines Fuhrparks – vom einzelnen Auto bis zu mehreren Fahrzeugen unterschiedlichen Typs. Alle Fahrzeugdaten, Kosten und Termine an einem Ort, ohne Papierkram oder Excel-Tabellen.</p>
+  <div class="platforms">Verfügbar für iPhone, iPad und Mac</div>
+  <div class="vehicle-types">
+    <span>Auto</span>
+    <span>Motorrad</span>
+    <span>Transporter</span>
+    <span>Wohnmobil</span>
+    <span>Anhänger</span>
+  </div>
 </header>
 
 <div class="container">
+  <h2 class="section-title">Kernfunktionen</h2>
+  <p class="section-sub">Alles, was du für deinen Fuhrpark brauchst – übersichtlich in einer App.</p>
   <div class="features">
     <div class="feature">
-      <h3>Fahrzeugübersicht</h3>
-      <p>Alle Fahrzeuge deiner Flotte zentral verwalten – Status, Standort und Verfügbarkeit auf einen Blick.</p>
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24"><path d="M3 13l1.5-5A2 2 0 0 1 6.4 6.5h11.2a2 2 0 0 1 1.9 1.5L21 13"/><rect x="2" y="13" width="20" height="6" rx="1"/><circle cx="7" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg>
+      </div>
+      <h3>Fuhrpark verwalten</h3>
+      <p>Fahrzeuge jeder Art anlegen – mit Foto, Kennzeichen, FIN, Hersteller, Modell, Farbe, Antriebsart, Leistung, Erstzulassung, Kaufdatum und Kilometerstand.</p>
     </div>
     <div class="feature">
-      <h3>Wartung &amp; Termine</h3>
-      <p>Nie wieder eine Inspektion verpassen dank automatischer Erinnerungen und Wartungsplänen.</p>
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24"><path d="M6 2h9l3 3v17H6z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>
+      </div>
+      <h3>Belege erfassen</h3>
+      <p>Tanken/Laden und sonstige Ausgaben wie Versicherung, Steuer, Reparatur, TÜV, Parken oder Pflege mit Beleg-Foto oder PDF – inklusive automatischer Verbrauchs- und Kostenberechnung.</p>
     </div>
     <div class="feature">
-      <h3>Kostenkontrolle</h3>
-      <p>Kraftstoff, Reparaturen und laufende Kosten übersichtlich erfassen und auswerten.</p>
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24"><path d="M14.7 6.3a3 3 0 1 1-4.4 4.4L4 17v3h3l6.3-6.3"/><path d="M17 4l3 3-2 2-3-3z"/></svg>
+      </div>
+      <h3>Wartung &amp; Erinnerungen</h3>
+      <p>Wartungen nach Kilometer- und/oder Zeitintervall planen, z. B. Ölwechsel, Inspektion, Reifen oder Bremsen. Für TÜV/HU den nächsten Termin hinterlegen – die App erinnert rechtzeitig.</p>
     </div>
+    <div class="feature">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+      </div>
+      <h3>Auswertungen</h3>
+      <p>Statistiken zu gefahrenen Kilometern und Kosten pro Fahrzeug, druckfertige PDF-Berichte über einen wählbaren Zeitraum sowie ein kompaktes Fahrzeugdatenblatt als PDF.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24"><path d="M17.5 19a4.5 4.5 0 0 0 0-9 6 6 0 0 0-11.7-1.7A4 4 0 0 0 6 16"/><path d="M12 12v6M9.5 15.5L12 18l2.5-2.5"/></svg>
+      </div>
+      <h3>iCloud-Backup</h3>
+      <p>Ein Tastendruck sichert alle Daten – Fahrzeuge, Bilder, Tankungen, Ausgaben, Wartungen, Belege – direkt in iCloud Drive. Jederzeit mit einem Klick wiederherstellbar, mit Wahl zwischen Zusammenführen und vollständigem Ersetzen.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24"><rect x="4" y="2" width="10" height="16" rx="1"/><path d="M15 6h5v13a1 1 0 0 1-1 1h-4"/><path d="M8 18h2"/></svg>
+      </div>
+      <h3>Auf allen Geräten</h3>
+      <p>Einheitliche Bedienung auf iPhone, iPad und Mac – deine Daten sind über deinen eigenen iCloud-Account stets aktuell.</p>
+    </div>
+  </div>
+
+  <div class="audience">
+    <h3>Für wen ist FuhrparkPro?</h3>
+    <p>Für Privatpersonen und Kleinunternehmer, die eines oder mehrere Fahrzeuge unterhalten und Kosten, Verbrauch und Wartungstermine im Blick behalten wollen.</p>
+  </div>
+
+  <div class="cta">
+    <h3>Fragen zur App?</h3>
+    <p>Unser Support hilft dir gerne weiter.</p>
+    <a class="button" href="support.html">Zum Support</a>
   </div>
 </div>
 

@@ -23,6 +23,7 @@
   .container { max-width: 700px; margin: 0 auto; padding: 50px 20px; }
   .card { background: #f5f7fa; border-radius: 12px; padding: 30px; margin-bottom: 24px; }
   .card h2 { margin-top: 0; color: #1565c0; font-size: 1.2rem; }
+  .card h3 { color: #1565c0; font-size: 1rem; margin-bottom: 6px; }
   .card ul { padding-left: 20px; }
   .card li { margin-bottom: 4px; }
   footer { text-align: center; padding: 30px; color: #666; font-size: 0.9rem; }
@@ -39,29 +40,44 @@
 <div class="container">
   <div class="card">
     <h2>Welche Daten werden verarbeitet</h2>
-    <p>FuhrparkPro selbst betreibt keine eigenen Server und erhebt keine Daten für eigene Zwecke. Die von dir angelegten Fahrzeugdaten werden ausschließlich lokal auf deinem Gerät gespeichert und über dein persönliches iCloud-Konto (Apple CloudKit) zwischen deinen eigenen Geräten synchronisiert.</p>
-    <p>Dabei werden pro Fahrzeug folgende Daten verarbeitet:</p>
+    <p>FuhrparkPro betreibt keine eigene Server-Infrastruktur und erhebt keine Daten für eigene Zwecke. Alle von dir angelegten Daten werden lokal auf deinem Gerät gespeichert:</p>
     <ul>
-      <li>Fahrzeugname</li>
-      <li>Kennzeichen</li>
-      <li>Fahrgestellnummer (FIN)</li>
-      <li>Hersteller und Modell</li>
-      <li>Farbe</li>
-      <li>Antriebsart (z. B. Verbrenner oder Elektro)</li>
-      <li>Datum der Erstzulassung</li>
-      <li>Kaufdatum</li>
+      <li>Fahrzeugdaten: Foto, Kennzeichen, FIN, Hersteller, Modell, Farbe, Antriebsart, Leistung, Erstzulassung, Kaufdatum, Kilometerstand</li>
+      <li>Belege: Tank-/Lade- und sonstige Ausgaben (z. B. Versicherung, Steuer, Reparatur, TÜV, Parken, Pflege) inkl. Beleg-Foto oder PDF</li>
+      <li>Wartungseinträge und geplante Termine (z. B. Ölwechsel, Inspektion, TÜV/HU)</li>
     </ul>
   </div>
 
   <div class="card">
     <h2>Synchronisierung über iCloud</h2>
-    <p>Die Synchronisierung erfolgt über den iCloud-Dienst (CloudKit) von Apple Inc. Deine Daten werden dabei auf Apples Servern gespeichert und verschlüsselt zwischen deinen Geräten übertragen. Nur du selbst hast über dein Apple-Konto Zugriff auf deine Daten – FuhrparkPro oder wir als Entwickler haben keinen Einblick in deine gespeicherten Fahrzeugdaten.</p>
-    <p>Rechtsgrundlage für diese Verarbeitung ist die Erfüllung des Nutzungsvertrags (Art. 6 Abs. 1 lit. b DSGVO), da die Synchronisierung Kernfunktion der App ist. Weitere Informationen zur Datenverarbeitung durch Apple findest du in der <a href="https://www.apple.com/legal/privacy/de-ww/" target="_blank" rel="noopener">Datenschutzerklärung von Apple</a>.</p>
+    <p>Die Synchronisierung zwischen deinen eigenen Geräten erfolgt über Apple CloudKit – die private Datenbank deines persönlichen iCloud-Accounts. Deine Daten laufen dabei ausschließlich über Apples iCloud-Infrastruktur, nicht über eigene Server oder Server von Drittanbietern des Entwicklers.</p>
+    <p>Zusätzlich kannst du auf Wunsch manuell ein vollständiges Backup (JSON-Datei mit allen Daten inkl. Bildern) erstellen. Dieses wird in iCloud Drive im Ordner „Mein Fuhrpark → Backups" abgelegt – ebenfalls nur in deinem eigenen iCloud-Account. Eine Wiederherstellung ist jederzeit mit Wahl zwischen Zusammenführen und vollständigem Ersetzen möglich.</p>
+    <p>Der Entwickler hat keinen Zugriff auf deine Daten – es gibt kein eigenes Backend, keine Datenbank und keine Analyse- oder Tracking-Dienste im Code. Weitere Informationen zur Datenverarbeitung durch Apple findest du in der <a href="https://www.apple.com/legal/privacy/de-ww/" target="_blank" rel="noopener">Datenschutzerklärung von Apple</a>.</p>
   </div>
 
   <div class="card">
-    <h2>Keine Weitergabe an Dritte</h2>
-    <p>Außer der beschriebenen Übertragung an Apple im Rahmen der iCloud-Synchronisierung findet keine Weitergabe deiner Daten an Dritte statt. Es werden keine Analyse-, Tracking- oder Werbedienste eingesetzt.</p>
+    <h2>Zugriffsberechtigungen der App</h2>
+    <p>FuhrparkPro fragt folgende Berechtigungen auf deinem Gerät an, jeweils nur bei aktiver Nutzung der jeweiligen Funktion:</p>
+    <ul>
+      <li><strong>Kamera</strong> – zum Fotografieren von Tank-/Werkstattbelegen</li>
+      <li><strong>Fotobibliothek</strong> – zum Auswählen vorhandener Fahrzeug- oder Belegfotos</li>
+      <li><strong>Benachrichtigungen</strong> – für lokale Erinnerungen an fällige Wartungen/TÜV-Termine (rein geräteseitig geplant, keine Push-Nachrichten von einem Server)</li>
+      <li><strong>iCloud/Dateien</strong> – zum Speichern und Lesen der Backup-Datei in iCloud Drive</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Was FuhrparkPro nicht nutzt</h2>
+    <ul>
+      <li>Keine Werbenetzwerke oder Tracking-/Analyse-SDKs Dritter</li>
+      <li>Keine Standortdaten</li>
+      <li>Keine Nutzerkonten, Registrierung oder Login – die App nutzt ausschließlich die ohnehin auf dem Gerät angemeldete Apple-ID/iCloud</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Datenweitergabe an Dritte</h2>
+    <p>Außer der beschriebenen Übertragung an Apple im Rahmen der iCloud-Synchronisierung und iCloud-Backups findet keine Weitergabe deiner Daten an Dritte statt.</p>
   </div>
 
   <div class="card">
