@@ -60,7 +60,7 @@
 
   <div class="card">
     <h2>Welche Daten werden verarbeitet</h2>
-    <p>FuhrparkPro betreibt keine eigene Server-Infrastruktur und erhebt keine Daten für eigene Zwecke. Alle von dir angelegten Daten werden lokal auf deinem Gerät gespeichert:</p>
+    <p>FuhrparkPro erhebt keine Daten für eigene Zwecke. Alle von dir angelegten Daten werden lokal auf deinem Gerät gespeichert. Einen eigenen Dienst nutzt die App nur, wenn du eine Fahrzeugkarte zu Apple Wallet hinzufügst (siehe „Fahrzeugkarte in Apple Wallet“).</p>
     <ul>
       <li>Fahrzeugdaten: Foto, Kennzeichen, FIN, Hersteller, Modell, Farbe, Antriebsart, Leistung, Erstzulassung, Kaufdatum, Kilometerstand</li>
       <li>Belege: Tank-/Lade- und sonstige Ausgaben (z. B. Versicherung, Steuer, Reparatur, TÜV, Parken, Pflege) inkl. Beleg-Foto oder PDF</li>
@@ -72,15 +72,44 @@
     <h2>Synchronisierung über iCloud</h2>
     <p>Die Synchronisierung zwischen deinen eigenen Geräten erfolgt über Apple CloudKit – die private Datenbank deines persönlichen iCloud-Accounts. Deine Daten laufen dabei ausschließlich über Apples iCloud-Infrastruktur, nicht über eigene Server oder Server von Drittanbietern des Entwicklers.</p>
     <p>Zusätzlich kannst du auf Wunsch manuell ein vollständiges Backup (JSON-Datei mit allen Daten inkl. Bildern) erstellen. Dieses wird in iCloud Drive im Ordner „Mein Fuhrpark → Backups" abgelegt – ebenfalls nur in deinem eigenen iCloud-Account. Eine Wiederherstellung ist jederzeit mit Wahl zwischen Zusammenführen und vollständigem Ersetzen möglich.</p>
-    <p>Der Entwickler hat keinen Zugriff auf deine Daten – es gibt kein eigenes Backend, keine Datenbank und keine Analyse- oder Tracking-Dienste im Code. Weitere Informationen zur Datenverarbeitung durch Apple findest du in der <a href="https://www.apple.com/legal/privacy/de-ww/" target="_blank" rel="noopener">Datenschutzerklärung von Apple</a>.</p>
+    <p>Der Entwickler hat keinen Zugriff auf diese Daten. Es gibt keine Datenbank des Entwicklers und keine Analyse- oder Tracking-Dienste in der App. Weitere Informationen zur Datenverarbeitung durch Apple findest du in der <a href="https://www.apple.com/legal/privacy/de-ww/" target="_blank" rel="noopener">Datenschutzerklärung von Apple</a>.</p>
+  </div>
+
+  <div class="card">
+    <h2>Fahrzeugkarte in Apple Wallet</h2>
+    <p>Auf dem iPhone kannst du auf Wunsch eine Fahrzeugkarte zu Apple Wallet hinzufügen. Apple verlangt, dass solche Karten digital signiert sind. Dafür verbindet sich die App beim Hinzufügen mit einem Signierdienst des Entwicklers und danach erneut, wenn sich Angaben auf der Karte geändert haben. Nutzt du die Funktion nicht, findet keine Verbindung statt.</p>
+    <p>Die Karte selbst entsteht auf deinem Gerät. <strong>Kennzeichen, FIN, Name und Foto werden nicht an den Signierdienst übertragen.</strong> Übertragen werden:</p>
+    <ul>
+      <li>Prüfsummen der Kartendateien, aus denen sich der Inhalt der Karte nicht ablesen lässt</li>
+      <li>ein technischer Nachweis über Apples Dienst „App Attest“, dass die Anfrage von der echten App stammt, samt einer zufällig erzeugten Schlüsselkennung. Dafür verbindet sich die App auch mit Apple.</li>
+      <li>deine IP-Adresse, wie bei jeder Internetverbindung technisch notwendig</li>
+    </ul>
+    <p>Der Dienst hat keine Datenbank, und die einzelnen Anfragen mit IP-Adresse werden nicht in einem Protokoll des Entwicklers gespeichert. Die Schlüsselkennung wird nur vorübergehend im Arbeitsspeicher gehalten, um Missbrauch zu begrenzen. Fehlermeldungen des Dienstes enthalten keine IP-Adresse und werden in der Regel nach 30 Tagen gelöscht.</p>
+    <p>Der Signierdienst läuft bei Google Cloud (Google Cloud EMEA Limited, Irland) in einem Rechenzentrum in Frankfurt am Main. Google verarbeitet die Daten im Auftrag des Entwicklers auf Grundlage eines Vertrags zur Auftragsverarbeitung (Art. 28 DSGVO, <a href="https://cloud.google.com/terms/data-processing-addendum" target="_blank" rel="noopener">Cloud Data Processing Addendum</a>). Soweit Google dabei Daten außerhalb der EU verarbeitet, geschieht das auf Grundlage der dort vorgesehenen Garantien. Weitere Informationen findest du in den <a href="https://cloud.google.com/terms/cloud-privacy-notice?hl=de" target="_blank" rel="noopener">Datenschutzhinweisen von Google Cloud</a>.</p>
+    <p>Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, weil die Übertragung nötig ist, um die von dir gewünschte Karte bereitzustellen. Der Schutz des Dienstes vor Missbrauch beruht auf Art. 6 Abs. 1 lit. f DSGVO.</p>
+    <p>Du kannst die Karte jederzeit in Apple Wallet entfernen. Danach verbindet sich die App nicht mehr mit dem Signierdienst, bis du erneut eine Karte hinzufügst. Ob deine Karten in Wallet über iCloud abgeglichen werden, legst du in den Einstellungen deines Geräts fest.</p>
+  </div>
+
+  <div class="card">
+    <h2>Standort und Stationssuche</h2>
+    <p>Wenn du es erlaubst, bestimmt die App beim Erfassen eines Tank- oder Ladevorgangs einmalig deinen Standort, um Stationen in deiner Nähe vorzuschlagen. Die Suche läuft über Apple Karten; dabei wird der Suchbereich an Apple übertragen. Auch Adressen von Stationen, zum Beispiel aus einem Beleg, werden an Apple übertragen, um ihre Position auf der Karte zu bestimmen.</p>
+    <p>Gespeichert werden nur Name, Adresse und Position der Station, nicht dein eigener Standort. Der Entwickler erhält keine dieser Angaben. Du kannst die Station jederzeit von Hand eintragen und die Berechtigung in den Einstellungen deines Geräts entziehen.</p>
+  </div>
+
+  <div class="card">
+    <h2>Besuch dieser Webseite (GitHub Pages)</h2>
+    <p>Diese Webseite wird über GitHub Pages bereitgestellt, einen Dienst der GitHub, Inc. (USA) bzw. der GitHub B.V. (Niederlande). Beim Aufruf wird deine IP-Adresse an GitHub übertragen. GitHub speichert sie nach eigenen Angaben aus Sicherheitsgründen. Das gilt auch, wenn du die Seite aus der App heraus öffnest, zum Beispiel diese Datenschutzerklärung. Der Entwickler hat keinen Zugriff auf diese Protokolle.</p>
+    <p>Die Webseite selbst setzt keine Cookies und enthält keine Analyse- oder Tracking-Dienste, keine Formulare und keine eingebundenen Inhalte Dritter.</p>
+    <p>Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Das berechtigte Interesse liegt darin, die Webseite sicher und zuverlässig bereitzustellen. Dabei können Daten in die USA übertragen werden. GitHub ist nach eigenen Angaben nach dem EU-US Data Privacy Framework zertifiziert. Weitere Informationen findest du in der <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">Datenschutzerklärung von GitHub</a>.</p>
   </div>
 
   <div class="card">
     <h2>Zugriffsberechtigungen der App</h2>
     <p>FuhrparkPro fragt folgende Berechtigungen auf deinem Gerät an, jeweils nur bei aktiver Nutzung der jeweiligen Funktion:</p>
     <ul>
-      <li><strong>Kamera</strong> – zum Fotografieren von Tank-/Werkstattbelegen</li>
+      <li><strong>Kamera</strong> – zum Fotografieren von Belegen und des Fahrzeugscheins</li>
       <li><strong>Fotobibliothek</strong> – zum Auswählen vorhandener Fahrzeug- oder Belegfotos</li>
+      <li><strong>Standort</strong> – um beim Tanken oder Laden Stationen in deiner Nähe vorzuschlagen (nur während der Nutzung, freiwillig)</li>
       <li><strong>Benachrichtigungen</strong> – für lokale Erinnerungen an fällige Wartungen/TÜV-Termine (rein geräteseitig geplant, keine Push-Nachrichten von einem Server)</li>
       <li><strong>iCloud/Dateien</strong> – zum Speichern und Lesen der Backup-Datei in iCloud Drive</li>
     </ul>
@@ -90,14 +119,14 @@
     <h2>Was FuhrparkPro nicht nutzt</h2>
     <ul>
       <li>Keine Werbenetzwerke oder Tracking-/Analyse-SDKs Dritter</li>
-      <li>Keine Standortdaten</li>
+      <li>Keine Bewegungsprofile und keine Standortabfrage im Hintergrund</li>
       <li>Keine Nutzerkonten, Registrierung oder Login – die App nutzt ausschließlich die ohnehin auf dem Gerät angemeldete Apple-ID/iCloud</li>
     </ul>
   </div>
 
   <div class="card">
     <h2>Datenweitergabe an Dritte</h2>
-    <p>Außer der beschriebenen Übertragung an Apple im Rahmen der iCloud-Synchronisierung und iCloud-Backups findet keine Weitergabe deiner Daten an Dritte statt.</p>
+    <p>Außer der beschriebenen Übertragung an Apple (iCloud, Apple Karten, App Attest) und an Google als Auftragsverarbeiter für den Signierdienst der Fahrzeugkarte sowie an GitHub beim Besuch dieser Webseite findet keine Weitergabe deiner Daten an Dritte statt. Inhalte, die du selbst teilst oder exportierst, gehen nur an die von dir gewählten Empfänger.</p>
   </div>
 
   <div class="card">
@@ -107,7 +136,7 @@
 
   <div class="card">
     <h2>Deine Rechte</h2>
-    <p>Da deine Daten ausschließlich bei dir bzw. in deinem eigenen iCloud-Konto liegen, kannst du jederzeit selbst Auskunft, Berichtigung oder Löschung vornehmen. Nach der DSGVO stehen dir zusätzlich folgende Rechte zu, die du gegenüber uns geltend machen kannst:</p>
+    <p>Da deine Fahrzeugdaten, Belege und Termine ausschließlich bei dir bzw. in deinem eigenen iCloud-Konto liegen, kannst du jederzeit selbst Auskunft, Berichtigung oder Löschung vornehmen. Nach der DSGVO stehen dir zusätzlich folgende Rechte zu, die du gegenüber uns geltend machen kannst:</p>
     <ul>
       <li>Recht auf Auskunft (Art. 15 DSGVO)</li>
       <li>Recht auf Berichtigung (Art. 16 DSGVO)</li>
@@ -131,7 +160,7 @@
 
   <div class="card">
     <h2>Änderungen</h2>
-    <p>Diese Datenschutzerklärung kann bei Bedarf angepasst werden, z. B. wenn sich der Funktionsumfang der App ändert. Stand: August 2026.</p>
+    <p>Diese Datenschutzerklärung kann bei Bedarf angepasst werden, z. B. wenn sich der Funktionsumfang der App ändert. Stand: Dezember 2026.</p>
   </div>
 </div>
 
