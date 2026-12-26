@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Fahrzeugdaten – FuhrparkPro</title>
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<style>
+  :root { color-scheme: light dark; --bg: #f2f4f7; --card: #fff; --text: #1a1a1a; --muted: #5c6470; --line: #e3e7ec; --accent: #1565c0; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #111316; --card: #1c1f24; --text: #f2f2f2; --muted: #a5adb8; --line: #30343b; --accent: #7db7f5; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.45; }
+  main { max-width: 480px; margin: 0 auto; padding: 24px 16px 40px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; margin-bottom: 20px; }
+  .brand img { width: 36px; height: 36px; border-radius: 8px; }
+  h1 { font-size: 1.9rem; margin: 0 0 16px; overflow-wrap: anywhere; }
+  .card { background: var(--card); border-radius: 14px; padding: 4px 16px; }
+  .row { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+  .row:first-child { border-top: 0; }
+  .row div { flex: 1; min-width: 0; }
+  .label { color: var(--muted); font-size: 0.85rem; }
+  .value { font-size: 1.1rem; font-weight: 500; overflow-wrap: anywhere; user-select: all; -webkit-user-select: all; }
+  button { min-height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 10px; background: transparent; color: var(--accent); font: inherit; font-size: 0.95rem; }
+  .note { color: var(--muted); font-size: 0.85rem; margin-top: 16px; }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <div class="brand"><img src="logo.jpg" alt="">FuhrparkPro</div>
+  <h1 id="title">Fahrzeugdaten</h1>
+  <div class="card" id="rows" hidden></div>
+  <p class="note" id="note">Hier erscheinen die Angaben, wenn du den QR-Code auf einer Fahrzeugkarte scannst.</p>
+  <p class="note"><a href="privacy.html">Datenschutz</a> · <a href="impressum.html">Impressum</a></p>
+</main>
+<script>
+  // Die Angaben stehen hinter dem # im Link. Diesen Teil schickt der Browser
+  // nicht an den Server; er wird nur hier auf dem Gerät gelesen.
+  const labels = [["k", "Kennzeichen"], ["f", "FIN"], ["s", "HSN / TSN"], ["m", "Modell"], ["e", "Erstzulassung"]];
+
+  async function copy(button, value, element) {
+    try {
+      await navigator.clipboard.writeText(value);
+      button.textContent = "Kopiert";
+    } catch {
+      getSelection().selectAllChildren(element);
+      button.textContent = "Markiert";
+    }
+    setTimeout(() => { button.textContent = "Kopieren"; }, 2000);
+  }
+
+  function show() {
+    const data = new URLSearchParams(location.hash.slice(1));
+    const entries = labels.map(([key, label]) => [label, (data.get(key) || "").slice(0, 80)]).filter(([, value]) => value);
+    if (!entries.length) return;
+    const rows = document.getElementById("rows");
+    rows.replaceChildren(...entries.map(([label, value]) => {
+      const row = document.createElement("div"), text = document.createElement("div");
+      const name = document.createElement("div"), content = document.createElement("div"), button = document.createElement("button");
+      row.className = "row"; name.className = "label"; content.className = "value";
+      name.textContent = label; content.textContent = value; button.textContent = "Kopieren";
+      button.type = "button";
+      button.setAttribute("aria-label", label + " kopieren");
+      button.addEventListener("click", () => copy(button, value, content));
+      text.append(name, content); row.append(text, button);
+      return row;
+    }));
+    rows.hidden = false;
+    document.getElementById("title").textContent = (data.get("m") || "").slice(0, 80) || "Fahrzeugdaten";
+    document.getElementById("note").textContent = "Diese Angaben stammen aus dem gescannten QR-Code und wurden nicht an einen Server übertragen. Sie ersetzen nicht den Fahrzeugschein.";
+    // Aus der Adresszeile entfernen, damit sie nicht im Verlauf stehen bleiben.
+    history.replaceState(null, "", location.pathname);
+  }
+  addEventListener("hashchange", show);
+  show();
+</script>
+</body>
+</html>
